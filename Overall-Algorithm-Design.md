@@ -1,4 +1,4 @@
-Introduction
+# Introduction
 
 This document describes the core ETL algorithm used in MEDS-ETL’s C++ implementation.
 
@@ -25,13 +25,13 @@ Events between multiple patients are scattered across files, in arbitrary orders
 We want to avoid dependencies on systems that require a lot of setup like PySpark / BigQuery
 We need to support a large number of threads, with minimal contention
 
-Solution
+# Solution
 
 Luckily, there is a very simple and standard algorithm that can handle this quite nicely: a hash/merge join.
 
 It involves three simple stages.
 
-Stage 1: Sharding
+## Stage 1: Sharding
 
 We need to shard our initial dataset by patient_id, such that every patient is in one and only one shard. 
 
@@ -43,7 +43,7 @@ shard_index = hash(patient_id) % num_shards
 
 In this stage we create a folder for every shard and then loop through every file, sending events to the appropriate shard according to patient_id.
 
-Stage 2: Sorting
+## Stage 2: Sorting
 
 We now need to extract the patients from each shard. The problem is that events within each shard are not ordered and patients will in general be split across the shard. We need to consolidate all of each patient’s events together so that we can process each patient as a whole.
 
@@ -51,7 +51,7 @@ Luckily, this can be done quite simply by sorting the shard. This can be done ea
 
 It’s important to note that this does not need to be a parallel merge sort as everything is already sharded so a simple and fast single thread merge sort is sufficient.
 
-Stage 3: Collecting Patients
+## Stage 3: Collecting Patients
 
 We now have a sharded dataset, where each shard is sorted by patient_id.
 

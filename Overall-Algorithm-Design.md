@@ -6,16 +6,16 @@ The core problem we are trying to solve is that we have a flat version of our da
 
 Our flat data look like the following, with one row per event:
 
-patient_id | time | code | ….
-—---------------------------------
-1, January 1st, E11.4 ….
-1, October 9th, J30.4 …..
+`patient_id | time | code | ….`
+`—---------------------------------`
+`1, January 1st, E11.4 ….`
+`1, October 9th, J30.4 …..`
 
 Our desired patient nested data will have one row per patient with the following structure:
 
-patient_id | events
-—---------------------------------
-1, [(January 1st, E11.4, …), (October 9th, J30.4, …)]
+`patient_id | events`
+`—---------------------------------`
+`1, [(January 1st, E11.4, …), (October 9th, J30.4, …)]`
 
 
 

@@ -39,7 +39,7 @@ It involves three simple stages.
 
 We need to shard our initial dataset by patient_id, such that every patient is in one and only one shard. 
 
-This is important because if set num_shards = num_threads, we can easily obtain perfectly scalable multithreading up to any number of cpus with no contention. Each thread handles one shard on a 1-1 basis, with no communication necessary between threads because no patients are split across shards.
+This is important because if we set num_shards = num_threads, we can easily obtain perfectly scalable multithreading up to any number of cpus with no contention. Each thread handles one shard on a 1-1 basis, with no communication necessary between threads because no patients are split across shards.
 
 Luckily, fair and correct sharding be achieved quite easily using hashing.
 

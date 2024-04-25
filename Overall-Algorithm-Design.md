@@ -24,10 +24,10 @@ patient_id | events
 
 
 This is a complicated task for a variety of reasons:
-We need to process more events than can fit in memory
-Events between multiple patients are scattered across files, in arbitrary orders
-We want to avoid dependencies on systems that require a lot of setup like PySpark / BigQuery
-We need to support a large number of threads, with minimal contention
+- We need to process more events than can fit in memory
+- Events between multiple patients are scattered across files, in arbitrary orders
+- We want to avoid dependencies on systems that require a lot of setup like PySpark / BigQuery
+- We need to support a large number of threads, with minimal contention
 
 # Solution
 
